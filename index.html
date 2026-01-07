@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IAM_BD_GAMER | Netherite Potion Specialist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a0b1e 50%, #0c0c1a 100%);
+            color: #f0f0f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header-content {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .player-tag {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ff6b00, #ff0080, #9d00ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(157, 0, 255, 0.3);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        
+        .player-subtitle {
+            font-size: 1.5rem;
+            color: #aaa;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .crown-icon {
+            color: gold;
+            font-size: 2.5rem;
+            position: absolute;
+            top: -35px;
+            right: -35px;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Stats Section */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .stat-card {
+            background: rgba(30, 15, 40, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(157, 0, 255, 0.2);
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b00, #ff0080, #9d00ff);
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #9d00ff;
+        }
+        
+        .stat-title {
+            font-size: 1.3rem;
+            color: #aaa;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ff6b00, #ff0080);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Game Mode Section */
+        .gamemode-section {
+            text-align: center;
+            margin: 80px 0;
+            padding: 40px;
+            background: rgba(20, 10, 30, 0.6);
+            border-radius: 20px;
+            border: 1px solid rgba(157, 0, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gamemode-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00ccff, #9d00ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .gamemode-description {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #ddd;
+        }
+        
+        .potion-icon {
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        .potion1 {
+            top: 20px;
+            left: 30px;
+            color: #ff0080;
+        }
+        
+        .potion2 {
+            bottom: 20px;
+            right: 30px;
+            color: #00ccff;
+        }
+        
+        /* Tier Badge */
+        .tier-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #805500, #b38600);
+            color: #ffd700;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        /* Final Paragraph Section */
+        .final-paragraph {
+            text-align: center;
+            padding: 100px 20px;
+            margin-top: 60px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s, transform 1s;
+        }
+        
+        .final-paragraph.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .final-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px;
+            background: rgba(10, 5, 20, 0.8);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .final-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(157, 0, 255, 0.1), transparent 70%);
+            z-index: 0;
+        }
+        
+        .paragraph-text {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #f0f0f0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .player-highlight {
+            color: #ff6b00;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 107, 0, 0.5);
+        }
+        
+        .stats-highlight {
+            color: #00ccff;
+            font-weight: 700;
+        }
+        
+        /* Background Elements */
+        .bg-element {
+            position: fixed;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .bg1 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(157, 0, 255, 0.1) 0%, transparent 70%);
+            top: 10%;
+            left: 5%;
+        }
+        
+        .bg2 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 0, 128, 0.1) 0%, transparent 70%);
+            bottom: 10%;
+            right: 10%;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .player-tag {
+                font-size: 3rem;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat-card {
+                width: 90%;
+            }
+            
+            .gamemode-title {
+                font-size: 2rem;
+            }
+            
+            .gamemode-description {
+                font-size: 1.1rem;
+            }
+            
+            .paragraph-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-element bg1"></div>
+    <div class="bg-element bg2"></div>
+    
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <div class="header-content">
+                <div class="crown-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h1 class="player-tag">IAM_BD_GAMER</h1>
+                <p class="player-subtitle">Netherite Potion PvP Specialist</p>
+            </div>
+        </header>
+        
+        <!-- Stats Section -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-crosshairs"></i>
+                </div>
+                <h3 class="stat-title">Total Kills</h3>
+                <div class="stat-value">25,918</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-skull"></i>
+                </div>
+                <h3 class="stat-title">Total Deaths</h3>
+                <div class="stat-value">6,969</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <h3 class="stat-title">K/D Ratio</h3>
+                <div class="stat-value">3.72</div>
+            </div>
+        </div>
+        
+        <!-- Game Mode Section -->
+        <section class="gamemode-section">
+            <div class="potion-icon potion1">
+                <i class="fas fa-flask"></i>
+            </div>
+            <div class="potion-icon potion2">
+                <i class="fas fa-flask"></i>
+            </div>
+            
+            <h2 class="gamemode-title">Primary Game Mode</h2>
+            <p class="gamemode-description">
+                IAM_BD_GAMER specializes in <strong>Netherite Potion (NethPot)</strong> PvP, a high-stakes gamemode that combines strategic potion usage with intense combat. With precise timing and expert knowledge of potion effects, he dominates the battlefield with calculated aggression and superior gear management.
+            </p>
+            <div class="tier-badge">Low Tier 3 Ranking</div>
+        </section>
+        
+        <!-- Final Paragraph (Appears on scroll) -->
+        <section class="final-paragraph" id="finalParagraph">
+            <div class="final-content">
+                <p class="paragraph-text">
+                    <span class="player-highlight">IAM_BD_GAMER</span> stands as a formidable force in the Netherite Potion arena, consistently demonstrating exceptional combat prowess and strategic mastery. With an impressive <span class="stats-highlight">25,918 eliminations</span> against <span class="stats-highlight">6,969 deaths</span>, his 3.72 K/D ratio reflects not just skill but remarkable consistency. As a Low Tier 3 competitor in the NethPot hierarchy, he combines aggressive playmaking with tactical precision, making him both a respected ally and a feared opponent. His legacy continues to grow with each calculated potion throw and each decisive victory in the netherite-clad battlegrounds.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Reveal final paragraph on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const finalParagraph = document.getElementById('finalParagraph');
+            
+            // Function to check if element is in viewport
+            function isInViewport(element) {
+                const rect = element.getBoundingClientRect();
+                return (
+                    rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.8
+                );
+            }
+            
+            // Check on scroll
+            function checkScroll() {
+                if (isInViewport(finalParagraph)) {
+                    finalParagraph.classList.add('visible');
+                }
+            }
+            
+            // Initial check
+            checkScroll();
+            
+            // Add scroll event listener
+            window.addEventListener('scroll', checkScroll);
+            
+            // Add some dynamic stats animation
+            const statValues = document.querySelectorAll('.stat-value');
+            statValues.forEach(value => {
+                // Store original text
+                const originalText = value.textContent;
+                
+                // Add a subtle pulsing animation
+                value.style.animation = 'pulse 2s infinite';
+                
+                // Create a style for the pulse animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes pulse {
+                        0%, 100% { opacity: 1; }
+                        50% { opacity: 0.8; }
+                    }
+                `;
+                document.head.appendChild(style);
+            });
+        });
+    </script>
+</body>
+</html>
